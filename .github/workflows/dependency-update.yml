@@ -13,12 +13,12 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c # v4.9.1
       with:
         python-version: '3.13'
 
@@ -56,7 +56,7 @@ jobs:
 
     - name: Create Pull Request
       if: env.HAS_UPDATES == 'true' && env.TESTS_FAILED != 'true'
-      uses: peter-evans/create-pull-request@v5
+      uses: peter-evans/create-pull-request@4e1beaa7521e8b457b572c090b25bd3db56bf1c5 # v5.0.3
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
         commit-message: 'chore: update Python dependencies'
@@ -87,12 +87,12 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Update GitHub Actions
-      uses: renovatebot/github-action@v39.2.3
+      uses: renovatebot/github-action@b8ce565a2e98de1fec9696a76fba7beb01ec29b2 # v39.2.3
       with:
         configurationFile: .github/renovate.json
         token: ${{ secrets.GITHUB_TOKEN }}
@@ -104,10 +104,10 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c # v4.9.1
       with:
         python-version: '3.13'
 
@@ -131,7 +131,7 @@ jobs:
 
     - name: Create security issue if vulnerabilities found
       if: failure()
-      uses: actions/github-script@v6
+      uses: actions/github-script@d7906e4ad0b1822421a7e6a35d5ca353c962f410 # v6.4.1
       with:
         script: |
           github.rest.issues.create({
